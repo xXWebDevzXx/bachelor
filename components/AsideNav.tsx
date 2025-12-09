@@ -1,0 +1,42 @@
+"use client";
+
+import Link from "next/link";
+import { LayoutDashboard, ListTodo, GitCompare, User } from "lucide-react";
+import { usePathname } from "next/navigation";
+
+function AsideNav() {
+  const pathname = usePathname();
+
+  const navItems = [
+    { href: "/dashboard", icon: LayoutDashboard, label: "Dashboard" },
+    { href: "/issues", icon: ListTodo, label: "Issues" },
+    { href: "/compare", icon: GitCompare, label: "Compare" },
+    { href: "/profile", icon: User, label: "Profile" },
+  ];
+
+  return (
+    <div className="hidden desktop:flex bg-[#161B22] border-r border-zinc-800/60 flex-col w-fit min-h-full p-8 text-white">
+      <nav className="flex flex-col gap-2">
+        {navItems.map(({ href, icon: Icon, label }) => {
+          const isActive = pathname === href;
+          return (
+            <Link
+              key={href}
+              href={href}
+              className={`flex items-center gap-3 px-4 py-3 rounded-md transition-colors ${
+                isActive
+                  ? "bg-gradient-to-r from-emerald-600/20 to-cyan-600/20 text-emerald-400"
+                  : "text-white hover:bg-zinc-800"
+              }`}
+            >
+              <Icon className="w-5 h-5" />
+              {label}
+            </Link>
+          );
+        })}
+      </nav>
+    </div>
+  );
+}
+
+export default AsideNav;
